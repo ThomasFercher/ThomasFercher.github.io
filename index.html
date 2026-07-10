@@ -1,116 +1,336 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thomas Fercher — fullstack developer in Graz, Austria. Cross-platform apps with Flutter & Dart, dev tooling, system architecture.">
+<title>Thomas Fercher</title>
+<style>
+  :root {
+    --ground: #f7f8f8;
+    --ink: #171a1f;
+    --muted: #5b636e;
+    --hairline: #e3e6e9;
+    --accent: #0b7285;
+    --accent-soft: rgba(11, 114, 133, 0.08);
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101318;
+      --ink: #e7eaed;
+      --muted: #8b929c;
+      --hairline: #22262d;
+      --accent: #45bcce;
+      --accent-soft: rgba(69, 188, 206, 0.1);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #f7f8f8;
+    --ink: #171a1f;
+    --muted: #5b636e;
+    --hairline: #e3e6e9;
+    --accent: #0b7285;
+    --accent-soft: rgba(11, 114, 133, 0.08);
+  }
+  :root[data-theme="dark"] {
+    --ground: #101318;
+    --ink: #e7eaed;
+    --muted: #8b929c;
+    --hairline: #22262d;
+    --accent: #45bcce;
+    --accent-soft: rgba(69, 188, 206, 0.1);
+  }
 
-  <!-- Improve Loading Time -->
-  <script src="https://legend-design.tech/canvaskit/canvaskit.wasm"></script>
-  <link rel="preload" href="https://legend-design.tech/canvaskit/canvaskit.wasm" as="fetch" crossOrigin="anonymous">
-  <script src="https://legend-design.tech/canvaskit/canvaskit.js"></script>
-  <link rel="preload" href="https://legend-design.tech/canvaskit/canvaskit.js" as="fetch" crossOrigin="anonymous">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="legend_design">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg" href="icons/larrylegend.svg"/>
+  .page {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+  @media (max-width: 600px) {
+    .page { padding-top: 3.5rem; gap: 3.25rem; }
+  }
 
-  <title>Legend Design</title>
-  <link rel="manifest" href="manifest.json">
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--hairline);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+  a:hover, a:focus-visible { text-decoration-color: var(--accent); color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    var serviceWorkerVersion = '624187591';
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
+  /* ---- hero ---- */
+  header h1 {
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  header h1::after { content: "_"; color: var(--accent); }
+  header .tagline {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    text-wrap: balance;
+    max-width: 34ch;
+  }
+  header .meta {
+    margin-top: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  header .meta a { color: var(--muted); }
+  header .meta a:hover { color: var(--accent); }
+
+  /* ---- sections ---- */
+  section { border-top: 1px solid var(--hairline); padding-top: 2.25rem; }
+  section h2 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  section p { max-width: 62ch; }
+  section p + p { margin-top: 1rem; }
+
+  /* ---- experience ---- */
+  .roles { list-style: none; display: flex; flex-direction: column; gap: 1.75rem; }
+  .roles .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .roles .org { font-weight: 600; }
+  .roles .what { color: var(--muted); }
+  .roles .when {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .roles .note {
+    margin-top: 0.25rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .roles .tools {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ---- projects ---- */
+  .projects { list-style: none; display: flex; flex-direction: column; }
+  .projects li { border-bottom: 1px solid var(--hairline); }
+  .projects li:last-child { border-bottom: none; }
+  .projects .item {
+    display: block;
+    padding: 1.1rem 0.75rem;
+    margin: 0 -0.75rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+  .projects a.item:hover, .projects a.item:focus-visible { background: var(--accent-soft); color: inherit; }
+  .projects .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .projects .name { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; }
+  .projects a.item:hover .name, .projects a.item:focus-visible .name { color: var(--accent); }
+  .projects .lang {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .projects .desc {
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  /* ---- stack ---- */
+  .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+  .stack li {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+  }
+
+  /* ---- contact / footer ---- */
+  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; list-style: none; }
+  .contact a { font-family: var(--mono); font-size: 0.85rem; }
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+</style>
 </head>
 <body>
-   <!-- Loading indicator -->
-   <div id="loading">
-    <style>
-      body {
-        inset: 0;
-        overflow: hidden;
-        margin: 0;
-        padding: 0;
-        position: fixed;
-      }
+<div class="page">
 
-      #loading {
-        align-items: center;
-        display: flex;
-        height: 100%;
-        justify-content: center;
-        width: 100%;
-      }
+  <header>
+    <h1>thomas fercher</h1>
+    <p class="tagline">Fullstack software engineer building cross-platform apps with Flutter&nbsp;&amp;&nbsp;Dart.</p>
+    <p class="meta">graz, austria · <a href="https://github.com/ThomasFercher">github</a> · <a href="https://linkedin.com/in/thomas-fercher-8b5040211">linkedin</a></p>
+  </header>
 
-      #loading img {
-        animation: 1s ease-in-out 0s infinite alternate breathe;
-        opacity: .66;
-        transition: opacity .4s;
-      }
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p>Fullstack developer and technical lead with deep expertise in Flutter &amp; Dart, shipping cross-platform apps from concept to production. Lately going deeper than the UI — into system architecture, scaling, databases, and LLMs — while keeping strong mobile roots.</p>
+    <p>The real satisfaction is building dev tools and packages that other developers actually enjoy using. I like taking complex problems and making them feel simple — in the code, and on the screen. Blockchain interests me as a serious technical domain, not hype.</p>
+  </section>
 
-      #loading.main_done img {
-        opacity: 1;
-      }
+  <section aria-labelledby="work">
+    <h2 id="work">Experience</h2>
+    <ul class="roles">
+      <li>
+        <div class="head">
+          <span><span class="org">IMENDO</span> <span class="what">— software engineer</span></span>
+          <span class="when">oct 2025 — now</span>
+        </div>
+        <p class="note">Fullstack development of user-friendly applications, contributing to technical architecture and developer tooling.</p>
+        <span class="tools">c# · .net · react</span>
+      </li>
+      <li>
+        <div class="head">
+          <span><span class="org">LegalSuite</span> <span class="what">— technical lead</span></span>
+          <span class="when">jan 2025 — now</span>
+        </div>
+        <p class="note">Leading architecture decisions and product implementation, with automated testing strategies across the stack.</p>
+        <span class="tools">bun · postgresql · opensearch · ci/cd</span>
+      </li>
+      <li>
+        <div class="head">
+          <span><span class="org">VouGee</span> <span class="what">— mobile developer</span></span>
+          <span class="when">sep 2022 — sep 2025</span>
+        </div>
+        <p class="note">Built a multi-cryptocurrency wallet in Flutter, including a fully self-written Dart wallet library for blockchain integration — with security, UX, and performance in focus.</p>
+        <span class="tools">flutter · dart · web3</span>
+      </li>
+      <li>
+        <div class="head">
+          <span><span class="org">HerzensApp</span> <span class="what">— fullstack engineer</span></span>
+          <span class="when">may 2023 — jan 2024</span>
+        </div>
+        <p class="note">Shipped user-facing features across frontend and backend.</p>
+      </li>
+      <li>
+        <div class="head">
+          <span><span class="org">IMENDO</span> <span class="what">— summer internships</span></span>
+          <span class="when">2017 — 2020</span>
+        </div>
+        <p class="note">Four one-month software engineering engagements while at school.</p>
+      </li>
+    </ul>
+  </section>
 
-      #loading.init_done img {
-        animation: .33s ease-in-out 0s 1 forwards zooooom;
-        opacity: .05;
-      }
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <ul class="roles">
+      <li>
+        <div class="head">
+          <span><span class="org">HTL Mössingerstraße</span> <span class="what">— engineer's degree</span></span>
+          <span class="when">2016 — 2021</span>
+        </div>
+        <p class="note">Elektronik und Technische Informatik.</p>
+      </li>
+    </ul>
+  </section>
 
-      @keyframes breathe {
-        from {
-          transform: scale(1)
-        }
+  <section aria-labelledby="projects">
+    <h2 id="projects">Selected projects</h2>
+    <ul class="projects">
+      <li>
+        <a class="item" href="https://github.com/ThomasFercher/legend-ui">
+          <div class="row"><span class="name">legend_ui</span><span class="lang">dart</span></div>
+          <p class="desc">An extremely lightweight, highly customizable Flutter UI kit — near-zero runtime dependencies, built to be subclassed into any design language.</p>
+        </a>
+      </li>
+      <li>
+        <div class="item">
+          <div class="row"><span class="name">legend_wallet</span><span class="lang">dart · private</span></div>
+          <p class="desc">Multi-cryptocurrency wallet infrastructure in Dart — UTXO and EVM chains, built on years of production wallet experience.</p>
+        </div>
+      </li>
+      <li>
+        <div class="item">
+          <div class="row"><span class="name">legend_law</span><span class="lang">private</span></div>
+          <p class="desc">Legal-tech platform powering LegalSuite — search-heavy architecture on OpenSearch and PostgreSQL, with a Flutter frontend.</p>
+        </div>
+      </li>
+      <li>
+        <a class="item" href="https://github.com/ThomasFercher/SmartUrbanFarm-App">
+          <div class="row"><span class="name">smart-urban-farm</span><span class="lang">dart</span></div>
+          <p class="desc">Mobile app for monitoring and controlling a smart urban farm, built with Flutter and Firebase.</p>
+        </a>
+      </li>
+    </ul>
+  </section>
 
-        to {
-          transform: scale(0.95)
-        }
-      }
+  <section aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <ul class="stack">
+      <li>flutter</li><li>dart</li><li>react</li><li>typescript</li>
+      <li>c#</li><li>.net</li><li>bun</li><li>node.js</li><li>python</li><li>java</li>
+      <li>postgresql</li><li>opensearch</li><li>ci/cd</li><li>system architecture</li>
+      <li>llms</li><li>web3</li><li>figma</li><li>rive</li>
+    </ul>
+  </section>
 
-      @keyframes zooooom {
-        from {
-          transform: scale(1)
-        }
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <ul class="contact">
+      <li><a href="mailto:thomas.fercher@outlook.com">thomas.fercher@outlook.com</a></li>
+      <li><a href="https://github.com/ThomasFercher">github.com/ThomasFercher</a></li>
+      <li><a href="https://linkedin.com/in/thomas-fercher-8b5040211">linkedin</a></li>
+    </ul>
+  </section>
 
-        to {
-          transform: scale(10)
-        }
-      }
-    </style>
-    <img src="icons/larrylegend.svg" alt="Loading indicator..." />
-  </div>
-  <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      var loading = document.querySelector('#loading');
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        }
-      }).then(function (engineInitializer) {
-        loading.classList.add('main_done');
-        return engineInitializer.initializeEngine();
-      }).then(function (appRunner) {
-        loading.classList.add('init_done');
-        return appRunner.runApp();
-      }).then(function (app) {
-        // Wait a few milliseconds so users can see the "zoooom" animation
-        // before getting rid of the "loading" div.
-        window.setTimeout(function () {
-          loading.remove();
-        }, 200);
-      });
-    });
-  </script>
+  <footer>© 2026 thomas fercher</footer>
+
+</div>
 </body>
 </html>
