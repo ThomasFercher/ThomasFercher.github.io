@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Thomas Fercher — fullstack developer in Graz, Austria. Cross-platform apps with Flutter & Dart, dev tooling, system architecture.">
-<title>Thomas Fercher</title>
+<meta name="description" content="Thomas Fercher, AI Solutions Engineer and Consultant in Graz, Austria. AI agents, cross-platform apps, design systems and developer tools.">
+<title>Thomas Fercher — AI Solutions Engineer and Consultant</title>
 <style>
   :root {
     --ground: #f7f8f8;
@@ -206,6 +206,13 @@
     font-size: 0.72rem;
     color: var(--muted);
   }
+  h3, summary { font: 600 .84rem/1.5 var(--mono); margin-top: 2rem; }
+  .projects .row { flex-wrap: wrap; gap: .25rem .75rem; }
+  .sources { font: .78rem/1.9 var(--mono); margin-top: .45rem; overflow-wrap: anywhere; }
+  .sources a, summary { color: var(--accent); }
+  summary { cursor: pointer; }
+  .contact a { overflow-wrap: anywhere; }
+  @media print { .projects li, .roles li { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -213,14 +220,15 @@
 
   <header>
     <h1>thomas fercher</h1>
-    <p class="tagline">Fullstack software engineer building cross-platform apps with Flutter&nbsp;&amp;&nbsp;Dart.</p>
-    <p class="meta">graz, austria · <a href="https://github.com/ThomasFercher">github</a> · <a href="https://linkedin.com/in/thomas-fercher-8b5040211">linkedin</a></p>
+    <p class="tagline">AI Solutions Engineer and Consultant</p>
+    <p class="meta">graz, austria · <a href="#projects">projects</a> · <a href="https://github.com/ThomasFercher/ThomasFercher/blob/main/cv.md">cv</a> · <a href="https://github.com/ThomasFercher">github</a> · <a href="https://linkedin.com/in/thomas-fercher-8b5040211">linkedin</a></p>
   </header>
 
   <section aria-labelledby="about">
     <h2 id="about">About</h2>
-    <p>Fullstack developer and technical lead with deep expertise in Flutter &amp; Dart, shipping cross-platform apps from concept to production. Lately going deeper than the UI — into system architecture, scaling, databases, and LLMs — while keeping strong mobile roots.</p>
-    <p>The real satisfaction is building dev tools and packages that other developers actually enjoy using. I like taking complex problems and making them feel simple — in the code, and on the screen. Blockchain interests me as a serious technical domain, not hype.</p>
+    <p>I build tools for people who work with software every day. Sometimes that means a search interface for legal research. Sometimes it’s a Flutter component that saves another developer from rebuilding the same control.</p>
+    <p>For the past two years I’ve worked extensively with coding agents. I give them a specific task, review the changes and test the result. In my own assistant, I built a way for agents to find the few project notes they need without reading the whole notebook.</p>
+    <p>I work with teams on AI prototypes, interface design and web, mobile and desktop apps. <a href="#contact">Get in touch</a> about a project or a role.</p>
   </section>
 
   <section aria-labelledby="work">
@@ -231,7 +239,7 @@
           <span><span class="org">IMENDO</span> <span class="what">— software engineer</span></span>
           <span class="when">oct 2025 — dec 2026</span>
         </div>
-        <p class="note">Fullstack development of user-friendly applications, contributing to technical architecture and developer tooling.</p>
+        <p class="note">Built web applications with React and .NET and contributed to architecture and developer tools.</p>
         <span class="tools">c# · .net · react</span>
       </li>
       <li>
@@ -281,33 +289,119 @@
   </section>
 
   <section aria-labelledby="projects">
-    <h2 id="projects">Selected projects</h2>
+    <h2 id="projects">Projects</h2>
+    <h3>AI, search and finance</h3>
     <ul class="projects">
-      <li>
-        <a class="item" href="https://github.com/ThomasFercher/legend-ui">
-          <div class="row"><span class="name">legend_ui</span><span class="lang">dart</span></div>
-          <p class="desc">An extremely lightweight, highly customizable Flutter UI kit — near-zero runtime dependencies, built to be subclassed into any design language.</p>
-        </a>
+      <li class="item">
+        <div class="row"><span class="name">Personal Assistant</span><span class="lang">agents · MCP</span></div>
+        <p class="desc">I built a workspace where coding agents share a task board. A lookup ranks project notes and follows links without sending a whole notebook to a model. Tests check that private notes stay out of results.</p>
       </li>
-      <li>
-        <div class="item">
-          <div class="row"><span class="name">legend_wallet</span><span class="lang">dart · private</span></div>
-          <p class="desc">Multi-cryptocurrency wallet infrastructure in Dart — UTXO and EVM chains, built on years of production wallet experience.</p>
-        </div>
+      <li class="item">
+        <div class="row"><span class="name">legend_law</span><span class="lang">Flutter · OpenSearch</span></div>
+        <p class="desc">LegalSuite’s legal research workspace uses PostgreSQL and OpenSearch behind a Flutter interface.</p>
       </li>
-      <li>
-        <div class="item">
-          <div class="row"><span class="name">legend_law</span><span class="lang">private</span></div>
-          <p class="desc">Legal-tech platform powering LegalSuite — search-heavy architecture on OpenSearch and PostgreSQL, with a Flutter frontend.</p>
-        </div>
+      <li class="item">
+        <div class="row"><span class="name">legend_wallet</span><span class="lang">Dart</span></div>
+        <p class="desc">A wallet library for multiple cryptocurrencies, covering both UTXO and EVM chains.</p>
       </li>
-      <li>
-        <a class="item" href="https://github.com/ThomasFercher/SmartUrbanFarm-App">
-          <div class="row"><span class="name">smart-urban-farm</span><span class="lang">dart</span></div>
-          <p class="desc">Mobile app for monitoring and controlling a smart urban farm, built with Flutter and Firebase.</p>
-        </a>
+      <li class="item">
+        <div class="row"><span class="name">DefiHubVault</span><span class="lang">Solidity</span></div>
+        <p class="desc">A stablecoin vault that integrates Aave and Curve.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/DefiHubVault">DefiHubVault</a></div>
       </li>
     </ul>
+    <h3>Applications</h3>
+    <ul class="projects">
+      <li class="item">
+        <div class="row"><span class="name">Smart Urban Farm</span><span class="lang">Flutter · Python</span></div>
+        <p class="desc">Monitor growing conditions and control equipment from a phone or Linux desktop. A Python script runs on the farm controller.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/SmartUrbanFarm-App">Mobile</a> · <a href="https://github.com/ThomasFercher/SmartUrbanFarm-DesktopApp">Desktop</a> · <a href="https://github.com/ThomasFercher/SmartUrbanFarm-Script">Controller</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Smart Chef</span><span class="lang">Flutter · Python</span></div>
+        <p class="desc">A recipe editor with a preview card, structured recipe output and a companion API.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/smart_chef_app">App</a> · <a href="https://github.com/ThomasFercher/SmartChef-Api">API</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Oepinion</span><span class="lang">Dart</span></div>
+        <p class="desc">A survey prototype that pairs questions with submitted answers.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/OepinionMVP">OepinionMVP</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Fitpal</span><span class="lang">Dart</span></div>
+        <p class="desc">A mobile app for planning workouts and tracking fitness.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/Fitpal">Fitpal</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">AdLeft</span><span class="lang">Flutter · Firebase</span></div>
+        <p class="desc">A prototype for browsing products with Firebase account sign-in.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/AdLeft">AdLeft</a></div>
+      </li>
+    </ul>
+    <h3>Design systems and developer tools</h3>
+    <ul class="projects">
+      <li class="item">
+        <div class="row"><span class="name">legend_ui</span><span class="lang">Flutter</span></div>
+        <p class="desc">A lightweight UI kit with theme tokens and extensible controls for custom interfaces.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend-ui">legend-ui</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend Design</span><span class="lang">Dart</span></div>
+        <p class="desc">A design system with a demo app, shared library and reusable widgets.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend-design">legend-design</a> · <a href="https://github.com/ThomasFercher/legend-core">legend-core</a> · <a href="https://github.com/ThomasFercher/legend-widgets">legend-widgets</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend Router</span><span class="lang">Flutter</span></div>
+        <p class="desc">A navigation package built on Navigator 2.0 for Material and Cupertino apps.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend_router">legend_router</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend Cross</span><span class="lang">Dart</span></div>
+        <p class="desc">A native interface for files, notifications, the microphone and the camera.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend-cross">legend-cross</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend Generator</span><span class="lang">Dart</span></div>
+        <p class="desc">Annotations and generators for style definitions and object copying.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend_annotations">legend_annotations</a> · <a href="https://github.com/ThomasFercher/legend_generator">legend_generator</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend Utils</span><span class="lang">Dart</span></div>
+        <p class="desc">Reusable extensions for strings, lists and other Dart types.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend_utils">legend_utils</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Legend templates and examples</span><span class="lang">Flutter</span></div>
+        <p class="desc">Starter projects and interface examples for the Legend Design ecosystem.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/legend-template">legend-template</a> · <a href="https://github.com/ThomasFercher/legend-examples">legend-examples</a></div>
+      </li>
+    </ul>
+    <h3>Games</h3>
+    <ul class="projects">
+      <li class="item">
+        <div class="row"><span class="name">RentnerDorf</span><span class="lang">browser game</span></div>
+        <p class="desc">A 3D island-building game. AI rivals can fill quiet multiplayer lobbies so a match can start with fewer players.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/rentnerdorf-play">Browser release</a></div>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">Dorfrivalen Downhill</span><span class="lang">WebGPU</span></div>
+        <p class="desc">An alpine skiing game that grew out of RentnerDorf and became a standalone project.</p>
+      </li>
+      <li class="item">
+        <div class="row"><span class="name">RL Racer</span><span class="lang">Dart</span></div>
+        <p class="desc">A racing game where players define their own real-world tracks.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/RLRacer">RLRacer</a></div>
+      </li>
+    </ul>
+    <h3>Website and profile</h3>
+    <ul class="projects">
+      <li class="item">
+        <div class="row"><span class="name">Portfolio and CV</span><span class="lang">HTML · Markdown</span></div>
+        <p class="desc">This site, my GitHub profile and my CV.</p>
+        <div class="sources"><a href="https://github.com/ThomasFercher/ThomasFercher.github.io">Website</a> · <a href="https://github.com/ThomasFercher/ThomasFercher">Profile</a></div>
+      </li>
+    </ul>
+    <details><summary>Forks of other projects</summary><p class="sources"><a href="https://github.com/ThomasFercher/Code-Gen">Code-Gen</a> · <a href="https://github.com/ThomasFercher/REST-API-example">REST-API-example</a> · <a href="https://github.com/ThomasFercher/awesome-webgpu">awesome-webgpu</a> · <a href="https://github.com/ThomasFercher/bip39">bip39</a> · <a href="https://github.com/ThomasFercher/flutter_matrix_html">flutter_matrix_html</a> · <a href="https://github.com/ThomasFercher/legend-generator">legend-generator</a> · <a href="https://github.com/ThomasFercher/walletkit-dart">walletkit-dart</a></p></details>
   </section>
 
   <section aria-labelledby="stack">
@@ -316,12 +410,13 @@
       <li>flutter</li><li>dart</li><li>react</li><li>typescript</li>
       <li>c#</li><li>.net</li><li>bun</li><li>node.js</li><li>python</li><li>java</li>
       <li>postgresql</li><li>opensearch</li><li>ci/cd</li><li>system architecture</li>
-      <li>llms</li><li>web3</li><li>figma</li><li>rive</li>
+      <li>AI agents</li><li>MCP</li><li>LLMs</li><li>web3</li><li>figma</li><li>rive</li>
     </ul>
   </section>
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
+    <p><a href="https://tfercher.com/#contact">Send a business enquiry at tfercher.com</a></p>
     <ul class="contact">
       <li><a href="mailto:thomas.fercher@outlook.com">thomas.fercher@outlook.com</a></li>
       <li><a href="https://github.com/ThomasFercher">github.com/ThomasFercher</a></li>
